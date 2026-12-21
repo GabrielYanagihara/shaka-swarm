@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shaka Swarm: Hawaiʻi Survivors • Free forever</title>
+<meta name="description" content="Dodge the swarm, rescue your crew and take on island bosses across Hawaiʻi. Play free forever in your browser. Built with AI by @gabrielmy.">
+<meta name="theme-color" content="#0a2961">
+<meta property="og:title" content="Shaka Swarm: Hawaiʻi Survivors">
+<meta property="og:description" content="Rescue your crew. Defend the islands. Free forever.">
+<meta property="og:image" content="https://gabrielyanagihara.github.io/shaka-swarm/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Reef;src:url("ReefRound.ttf");font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#102044;--dock:60px;--room:calc(100vh - var(--dock) - env(safe-area-inset-top) - env(safe-area-inset-bottom));--width:min(100vw,calc(var(--room)*.5625))}
+@supports(height:100dvh){:root{--room:calc(100dvh - var(--dock) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
+body{margin:0;overflow:hidden;overscroll-behavior:none;display:grid;place-content:center;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#0b598d url("shore.svg") center/100% 100% no-repeat;color:#fff;font:18px/1 Reef,system-ui}
+main{position:relative;display:grid;justify-items:center;isolation:isolate}
+#stage{width:var(--width);height:min(var(--room),228.8vw);position:relative;background:var(--ink);box-shadow:0 0 0 5px #081c43,0 0 0 8px #9cfdff77,0 12px 42px 9px #06214e80}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:repeating-conic-gradient(at 50% 41%,#ffffff0c 0 12deg,transparent 12deg 24deg),linear-gradient(#04aef0,#006dbe 62%,#062559);text-align:center}
+#load img{width:38%;border:4px solid var(--ink);border-radius:24%;box-shadow:0 5px var(--ink),0 0 0 8px #fff8;transform:rotate(-6deg);margin-bottom:6%}
+h1{transform:rotate(-4deg);margin:0 0 5%;font-size:clamp(24px,7vh,66px);line-height:.9;letter-spacing:-.02em}
+h1,footer div,#load p{paint-order:stroke fill;-webkit-text-stroke:.135em var(--ink);text-shadow:0 .095em var(--ink)}
+span{color:#ffda29}
+progress{appearance:none;width:67%;height:4%;border:4px solid var(--ink);border-radius:2rem;overflow:hidden;background:#0d407b}
+progress::-webkit-progress-bar{background:#0d407b}
+progress::-webkit-progress-value{background:linear-gradient(#fffd9f 12%,#ffe537 16%,#ffb220 88%);border-radius:1rem}
+progress::-moz-progress-bar{background:#ffe032}
+#load p{margin:3% 0;font-size:clamp(12px,2.6vh,21px)}
+footer{width:min(100vw,max(var(--width),310px));height:var(--dock);display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,12px);background:linear-gradient(#1268ab,#074080 48%,#082960);border-top:3px solid #091b40;box-shadow:0 0 0 4px #081c43,inset 0 3px #4ec9fa;position:relative;border-radius:0 0 12px 12px}
+footer div{font-size:15px;text-align:center;line-height:1.04;margin-right:4%;padding:0 3px}
+footer span{font-size:20px;display:block}
+a{width:44px;height:44px;border-radius:34%;color:white;display:grid;place-items:center;border:3px solid #0c193a;box-shadow:inset 0 3px #fff8,inset 0 -4px #0002,0 2px #071b40;transition:transform .14s;background:linear-gradient(155deg,#a657fe,#fa3576 56%,#ffb82b);touch-action:manipulation}
+a+a{background:linear-gradient(#41dcff,#007bec)}
+a:last-child{background:linear-gradient(#86f770,#13bb64)}
+svg{width:26px;height:26px;filter:drop-shadow(0 2px 0 #07245170)}
+a:focus-visible{outline:3px solid #ffdc2d;outline-offset:1px}
+@media(hover:hover){a:hover{transform:translateY(-3px) rotate(-5deg);filter:brightness(1.12)}}
+a:active{transform:translateY(2px)}
+@media(max-aspect-ratio:3/4){body{background:#082960}#stage{box-shadow:0 0 0 4px var(--ink)}}
+@media(max-height:550px){:root{--dock:50px}a{height:40px;width:40px}}
+@media(prefers-reduced-motion:reduce){a{transition:none}a:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="stage" aria-label="Shaka Swarm">
+<canvas id="game" width="450" height="840" tabindex="0" aria-label="Shaka Swarm. Drag or use WASD to move. Your crew fires automatically."></canvas>
+<div id="load" role="status">
+<img src="icon.png" alt="">
+<h1>SHAKA<br><span>SWARM</span></h1>
+<progress max="1" value="0" aria-label="Loading the game"></progress>
+<p>Free forever</p>
+</div>
+</section>
+<footer aria-label="Creator links">
+<div>Built with AI by <span>@gabrielmy</span></div>
+<a href="https://www.instagram.com/gabrielmy/?hl=en" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram — @gabrielmy">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.3" r="1.35" fill="currentColor" stroke="none"/></svg></a>
+<a href="https://www.linkedin.com/in/gabrielyanagihara/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn — Gabriel Yanagihara">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.6" cy="4.8" r="2.5"/><path d="M2.4 9h4.4v12H2.4zM9.5 9h4.1v1.6q1.4-2 3.9-2 4.6 0 4.6 5.7V21h-4.3v-6.4q0-2.4-1.9-2.4-2.2 0-2.2 2.7V21H9.5z"/></svg></a>
+<a href="https://www.gabrielyanagihara.com/" target="_blank" rel="noopener noreferrer" title="Website" aria-label="Gabriel Yanagihara’s website">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M3 8.5h18M3 15.5h18"/></svg></a>
+</footer>
+</main>
+<script src="Web.loader.js"></script>
+<script>
+const canvas=document.getElementById('game'),loading=document.getElementById('load');
+function retry(){
+ loading.querySelector('progress').hidden=true;
+ loading.querySelector('p').textContent='Check WebGL and your connection, then reload.';
+}
+if(typeof createUnityInstance!=='function') retry();
+else createUnityInstance(canvas,{
+ dataUrl:"Web.data.unityweb",
+ frameworkUrl:"Web.framework.js.unityweb",
+ codeUrl:"Web.wasm.unityweb",
+ companyName:"Shaka Swarm Studio",productName:"Shaka Swarm",productVersion:"0.5.2",
+ autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(2,window.devicePixelRatio||1)
+},p=>loading.querySelector("progress").value=p)
+.then(()=>{loading.remove();canvas.focus({preventScroll:true})})
+.catch(retry);
+</script>
+</body>
+</html>
+
+
